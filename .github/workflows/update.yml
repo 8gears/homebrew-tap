@@ -1,0 +1,65 @@
+name: Update formula
+
+# Pulls new svgmark releases into this tap. svgmark cannot push here without a stored token, so
+# the tap reads the registry instead and commits with its own GITHUB_TOKEN.
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+env:
+  DIST: 8gears.container-registry.com/svgmark/dist
+
+jobs:
+  svgmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      # Credentials stay on disk on purpose: update-tap pushes the formula with them.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          path: tap
+          persist-credentials: true
+      # GitHub stops schedules after 60 days without a commit. Enabling the workflow again
+      # is meant to restart that clock.
+      - name: Keep the schedule alive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/update.yml/enable"
+      - uses: oras-project/setup-oras@7aaaa39a92a58d993bf61fb110ec1fe52ce4b965  # v2.0.5
+      - name: Read the newest release from the registry
+        id: dist
+        run: |
+          if ! oras manifest fetch "$DIST:latest" > manifest.json; then
+            test ! -e tap/Formula/svgmark.rb && echo "::notice::no release in the registry yet" && exit 0
+            exit 1
+          fi
+          version=$(jq -r '.annotations["org.opencontainers.image.version"]' manifest.json)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          sums=$(jq -r '.layers[] | select(.annotations["org.opencontainers.image.title"] == "SHA256SUMS").digest' manifest.json)
+          oras blob fetch --output SHA256SUMS "$DIST@$sums"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        if: steps.dist.outputs.version != ''
+        with:
+          repository: 8gears/svgmark
+          ref: refs/tags/v${{ steps.dist.outputs.version }}
+          path: svgmark
+          persist-credentials: false
+      - name: Render and push the formula
+        if: steps.dist.outputs.version != ''
+        env:
+          VERSION: ${{ steps.dist.outputs.version }}
+        run: |
+          python3 svgmark/packaging/release.py formula "v$VERSION" SHA256SUMS svgmark.rb
+          python3 svgmark/packaging/release.py update-tap tap svgmark.rb "v$VERSION"

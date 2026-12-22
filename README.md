@@ -12,5 +12,5 @@ Once a formula is published:
 brew install 8gears/tap/svgmark
 ```
 
-The svgmark release workflow writes `Formula/svgmark.rb`. Do not edit it by hand; change
+`update.yml` writes `Formula/svgmark.rb` from the newest release in the registry, every hour. Do not edit it by hand; change
 [the template](https://github.com/8gears/svgmark/blob/master/packaging/homebrew/svgmark.rb) instead.
