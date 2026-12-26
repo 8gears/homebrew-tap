@@ -1,29 +1,29 @@
 class Svgmark < Formula
   desc "Turn ASCII diagrams into SVG, with color tags and hand-drawn rendering"
   homepage "https://github.com/8gears/svgmark"
-  version "0.2.1"
+  version "0.2.2"
   # The binary embeds Excalifont, licensed OFL-1.1; its licence ships next to it.
   license all_of: ["Apache-2.0", "OFL-1.1"]
 
   on_macos do
     on_arm do
-      url "https://8gears.container-registry.com/v2/svgmark/dist/blobs/sha256:6665820fb723000202fa3ae1bc77f340fced70847159304f5fcd5b8197ddd65e", header: "Authorization: Bearer QQ=="
-      sha256 "6665820fb723000202fa3ae1bc77f340fced70847159304f5fcd5b8197ddd65e"
+      url "https://8gears.container-registry.com/v2/svgmark/dist/blobs/sha256:f77d2dd90c3c18491ee26455392382dafdc59970ff10ed8522d2764fc2043455", header: "Authorization: Bearer QQ=="
+      sha256 "f77d2dd90c3c18491ee26455392382dafdc59970ff10ed8522d2764fc2043455"
     end
     on_intel do
-      url "https://8gears.container-registry.com/v2/svgmark/dist/blobs/sha256:47de363b2b04c1ca823f7b3f41ea312c40405d9a72cb0f9df9846b54ebfe151d", header: "Authorization: Bearer QQ=="
-      sha256 "47de363b2b04c1ca823f7b3f41ea312c40405d9a72cb0f9df9846b54ebfe151d"
+      url "https://8gears.container-registry.com/v2/svgmark/dist/blobs/sha256:a67b0f93c0b84e643ffecf8829cd14f4b2f57329a4089d4ed3c4cc33ac4923b2", header: "Authorization: Bearer QQ=="
+      sha256 "a67b0f93c0b84e643ffecf8829cd14f4b2f57329a4089d4ed3c4cc33ac4923b2"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://8gears.container-registry.com/v2/svgmark/dist/blobs/sha256:0db50dcb476ea6715abfda1a903d7f612e9239af3ecf60da321768c24cccb0c2", header: "Authorization: Bearer QQ=="
-      sha256 "0db50dcb476ea6715abfda1a903d7f612e9239af3ecf60da321768c24cccb0c2"
+      url "https://8gears.container-registry.com/v2/svgmark/dist/blobs/sha256:3866b427e0f8b0b7a4cde93eaf2ba7a1ebd25e0b773d890690bccd360d98efd4", header: "Authorization: Bearer QQ=="
+      sha256 "3866b427e0f8b0b7a4cde93eaf2ba7a1ebd25e0b773d890690bccd360d98efd4"
     end
     on_intel do
-      url "https://8gears.container-registry.com/v2/svgmark/dist/blobs/sha256:836c9d776eb91fd1f09db3355f0c5b8301af090553cd3e88121a223ee08c7b5f", header: "Authorization: Bearer QQ=="
-      sha256 "836c9d776eb91fd1f09db3355f0c5b8301af090553cd3e88121a223ee08c7b5f"
+      url "https://8gears.container-registry.com/v2/svgmark/dist/blobs/sha256:2dfcc00a848feee4055fc3923f91760d35261ea2691e46d479bec0f6b99f091b", header: "Authorization: Bearer QQ=="
+      sha256 "2dfcc00a848feee4055fc3923f91760d35261ea2691e46d479bec0f6b99f091b"
     end
   end
 
